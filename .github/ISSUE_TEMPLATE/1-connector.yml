@@ -1,0 +1,47 @@
+name: Connector problem
+description: The Komga, Kavita or Jellyfin connector does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please update the connector in the app first, in Browse, and look for an open issue about it. Never share the address, name or password of your server.
+  - type: dropdown
+    id: connector
+    attributes:
+      label: Which connector?
+      options:
+        - Komga
+        - Kavita
+        - Jellyfin
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Server version
+      description: The version of your Komga, Kavita or Jellyfin server.
+      placeholder: "10.10.7"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App version
+      description: In Settings, About of the app.
+      placeholder: "0.5.6"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what happened, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Optional. In Settings, Diagnostics, Logs of the app. Take out addresses and anything private first.
+      render: text

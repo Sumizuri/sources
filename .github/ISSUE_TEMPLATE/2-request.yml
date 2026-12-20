@@ -1,0 +1,22 @@
+name: New connector
+description: A connector for another server you run yourself.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The official connectors are only for servers people host themselves, such as Komga, Kavita and Jellyfin. Requests for sites that host content are closed.
+  - type: input
+    id: server
+    attributes:
+      label: Which server?
+      description: Its name and a link to its website or its API guide.
+      placeholder: Audiobookshelf, https://www.audiobookshelf.org
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for?
+    validations:
+      required: true
