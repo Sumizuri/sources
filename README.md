@@ -1,11 +1,11 @@
 # Sumizuri official sources
 
-Connectors that let [Sumizuri](https://github.com/not-akari/sumizuri) read and play from servers you run yourself. They bring no content. They show what is already on your own server.
+Connectors that let [Sumizuri](https://github.com/Sumizuri/sumizuri) read and play from servers you run yourself. They bring no content. They show what is already on your own server.
 
 Sumizuri adds this repo for you. To add it by hand, open Browse, then Repos, and add:
 
 ```
-https://raw.githubusercontent.com/not-akari/sumizuri-sources/main
+https://raw.githubusercontent.com/Sumizuri/sources/main
 ```
 
 ## Connectors
