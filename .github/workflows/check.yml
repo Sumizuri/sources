@@ -1,0 +1,30 @@
+name: Check
+
+# Checks on every pull request and every push to main that each connector fits its line in versioning.json, as the app refuses one whose sha256 is wrong.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  connectors:
+    name: Connectors
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # A change is compared with the commit before it, so a connector that changed without a new version is noticed.
+      - run: node scripts/check.js "$BEFORE"
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event_name == 'push' && github.event.before || '' }}
