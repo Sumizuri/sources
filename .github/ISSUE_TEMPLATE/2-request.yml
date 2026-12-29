@@ -10,8 +10,8 @@ body:
     id: server
     attributes:
       label: Which server?
-      description: Its name and a link to its website or its API guide.
-      placeholder: Audiobookshelf, https://www.audiobookshelf.org
+      description: Its name, and who makes it when other programs share the name.
+      placeholder: Audiobookshelf
     validations:
       required: true
   - type: textarea
